@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="nav" class="topbar">
+    <div class="brand-wrap">
+        <a th:href="@{/dashboard}" class="brand-mark">SC</a>
+        <div>
+            <div class="brand-title">Student Clubs</div>
+            <div class="brand-subtitle">CS3809 Project</div>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/clubs}">Clubs</a>
+        <a th:href="@{/events}">Events</a>
+        <a sec:authorize="hasRole('STUDENT')" th:href="@{/my-memberships}">My Memberships</a>
+        <a sec:authorize="hasRole('CLUB_LEADER')" th:href="@{/leader/memberships}">Membership Requests</a>
+        <a sec:authorize="hasRole('CLUB_LEADER')" th:href="@{/leader/events}">Manage Events</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/clubs}">Manage Clubs</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Users</a>
+    </nav>
+
+    <div class="user-area">
+        <div class="user-text">
+            <strong sec:authentication="name"></strong>
+            <span sec:authentication="principal.authorities"></span>
+        </div>
+        <form th:action="@{/logout}" method="post">
+            <button class="ghost-button" type="submit">Logout</button>
+        </form>
+    </div>
+</header>
+</body>
+</html>

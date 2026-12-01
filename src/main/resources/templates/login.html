@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Club Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="login-page">
+<div class="login-shell">
+    <section class="login-intro">
+        <div class="intro-badge">CS3809</div>
+        <h1>Student Club<br>Management System</h1>
+        <p>A simple university web application for clubs, memberships, and student events.</p>
+        <div class="intro-line"></div>
+        <span>Software Implementation Systems</span>
+    </section>
+
+    <section class="login-card">
+        <div class="small-label">WELCOME BACK</div>
+        <h2>Sign in to continue</h2>
+        <p class="muted">Use one of the prepared project accounts.</p>
+
+        <div th:if="${param.error}" class="alert danger">Invalid email, password, or inactive account.</div>
+        <div th:if="${param.logout}" class="alert success">You have been logged out.</div>
+
+        <form th:action="@{/login}" method="post" class="form-grid one-column">
+            <label>Email
+                <input type="email" name="email" placeholder="student@club.edu" required autofocus>
+            </label>
+            <label>Password
+                <input type="password" name="password" placeholder="Password" required>
+            </label>
+            <button type="submit" class="primary-button full">Sign In</button>
+        </form>
+
+        <div class="demo-accounts">
+            <strong>Demo accounts</strong>
+            <span>Admin: admin@club.edu / Admin123!</span>
+            <span>Leader: leader@club.edu / Leader123!</span>
+            <span>Student: student@club.edu / Student123!</span>
+        </div>
+    </section>
+</div>
+</body>
+</html>
