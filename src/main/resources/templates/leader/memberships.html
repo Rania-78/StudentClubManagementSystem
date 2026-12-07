@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Requests - Student Clubs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading">
+        <div><span class="eyebrow" style="color:#6554d9">CLUB LEADER</span><h1>Membership Requests</h1><p class="muted">Review student requests for your club.</p></div>
+    </div>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert danger" th:text="${error}"></div>
+
+    <section class="content-card table-wrap">
+        <h2>Requests</h2>
+        <table th:if="${!requests.isEmpty()}">
+            <thead><tr><th>Student</th><th>Club</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+            <tr th:each="item : ${requests}">
+                <td th:text="${item.student.fullName}">Student</td>
+                <td th:text="${item.club.clubName}">Club</td>
+                <td th:text="${item.requestDate}">Date</td>
+                <td><span class="tag" th:text="${item.membershipStatus}">Status</span></td>
+                <td>
+                    <form th:if="${item.membershipStatus.name() == 'PENDING'}" th:action="@{/leader/memberships/{id}/approve(id=${item.id})}" method="post" class="inline-form"><button class="primary-button" type="submit">Approve</button></form>
+                    <form th:if="${item.membershipStatus.name() == 'PENDING'}" th:action="@{/leader/memberships/{id}/reject(id=${item.id})}" method="post" class="inline-form"><button class="danger-button" type="submit">Reject</button></form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" th:if="${requests.isEmpty()}">There are no membership requests.</div>
+    </section>
+
+    <section class="content-card table-wrap">
+        <h2>Approved Members</h2>
+        <table th:if="${!members.isEmpty()}">
+            <thead><tr><th>Student</th><th>Email</th><th>Join Date</th></tr></thead>
+            <tbody><tr th:each="item : ${members}"><td th:text="${item.student.fullName}"></td><td th:text="${item.student.email}"></td><td th:text="${item.joinDate}"></td></tr></tbody>
+        </table>
+        <div class="empty-state" th:if="${members.isEmpty()}">No approved members yet.</div>
+    </section>
+</main>
+</body>
+</html>

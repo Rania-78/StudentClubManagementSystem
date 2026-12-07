@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Details - Student Clubs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert danger" th:text="${error}"></div>
+
+    <section class="hero-card">
+        <div>
+            <span class="eyebrow" th:text="${club.category}">CATEGORY</span>
+            <h1 th:text="${club.clubName}">Club Name</h1>
+            <p th:text="${club.description}">Description</p>
+        </div>
+        <div class="hero-symbol">◆</div>
+    </section>
+
+    <section class="content-card">
+        <h2>Club Information</h2>
+        <div class="detail-grid">
+            <div class="detail-item"><span>Status</span><strong th:text="${club.status}">ACTIVE</strong></div>
+            <div class="detail-item"><span>Club Leader</span><strong th:text="${club.leader != null ? club.leader.fullName : 'Not assigned'}">Leader</strong></div>
+        </div>
+        <div class="form-actions">
+            <a th:href="@{/clubs}" class="secondary-button">Back to Clubs</a>
+            <form sec:authorize="hasRole('STUDENT')" th:action="@{/clubs/{id}/join(id=${club.id})}" method="post" class="inline-form">
+                <button class="primary-button" type="submit">Request to Join</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
