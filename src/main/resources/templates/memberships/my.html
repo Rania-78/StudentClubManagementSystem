@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Memberships - Student Clubs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow" style="color:#6554d9">MEMBERSHIP STATUS</span>
+            <h1>My Memberships</h1>
+            <p class="muted">Follow the status of your club membership requests.</p>
+        </div>
+    </div>
+    <section class="content-card table-wrap">
+        <table th:if="${!memberships.isEmpty()}">
+            <thead><tr><th>Club</th><th>Request Date</th><th>Status</th><th>Join Date</th></tr></thead>
+            <tbody>
+            <tr th:each="item : ${memberships}">
+                <td th:text="${item.club.clubName}">Club</td>
+                <td th:text="${item.requestDate}">Date</td>
+                <td><span class="tag" th:text="${item.membershipStatus}">PENDING</span></td>
+                <td th:text="${item.joinDate != null ? item.joinDate : '-'}">-</td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" th:if="${memberships.isEmpty()}">You have not sent any membership requests yet.</div>
+    </section>
+</main>
+</body>
+</html>

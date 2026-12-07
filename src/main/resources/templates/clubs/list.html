@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubs - Student Clubs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow" style="color:#6554d9">STUDENT CLUBS</span>
+            <h1>Explore Clubs</h1>
+            <p class="muted">View the active clubs and open a club to see more information.</p>
+        </div>
+    </div>
+
+    <div class="card-grid" th:if="${!clubs.isEmpty()}">
+        <article class="club-card" th:each="club : ${clubs}">
+            <span class="tag" th:text="${club.category}">Category</span>
+            <h3 th:text="${club.clubName}">Club</h3>
+            <p th:text="${club.description}">Description</p>
+            <a class="primary-button" th:href="@{/clubs/{id}(id=${club.id})}">View Club</a>
+        </article>
+    </div>
+    <div class="content-card empty-state" th:if="${clubs.isEmpty()}">No active clubs are available.</div>
+</main>
+</body>
+</html>
