@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Student Clubs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading"><div><span class="eyebrow" style="color:#6554d9">UPCOMING ACTIVITIES</span><h1>Club Events</h1><p class="muted">See the activities prepared by student clubs.</p></div></div>
+    <div class="card-grid" th:if="${!events.isEmpty()}">
+        <article class="event-card" th:each="event : ${events}">
+            <span class="tag green" th:text="${event.club.clubName}">Club</span>
+            <h3 th:text="${event.title}">Event</h3>
+            <p th:text="${event.description}">Description</p>
+            <div class="detail-grid" style="grid-template-columns:1fr 1fr;margin-bottom:15px">
+                <div class="detail-item"><span>Date</span><strong th:text="${event.eventDate}"></strong></div>
+                <div class="detail-item"><span>Time</span><strong th:text="${event.eventTime}"></strong></div>
+            </div>
+            <a class="primary-button" th:href="@{/events/{id}(id=${event.id})}">Event Details</a>
+        </article>
+    </div>
+    <div class="content-card empty-state" th:if="${events.isEmpty()}">No open events are available.</div>
+</main>
+</body>
+</html>

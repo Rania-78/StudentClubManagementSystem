@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Student Clubs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert danger" th:text="${error}"></div>
+    <section class="hero-card">
+        <div><span class="eyebrow" th:text="${event.club.clubName}">CLUB</span><h1 th:text="${event.title}">Event</h1><p th:text="${event.description}"></p></div>
+        <div class="hero-symbol">●</div>
+    </section>
+    <section class="content-card">
+        <div class="detail-grid">
+            <div class="detail-item"><span>Date</span><strong th:text="${event.eventDate}"></strong></div>
+            <div class="detail-item"><span>Time</span><strong th:text="${event.eventTime}"></strong></div>
+            <div class="detail-item"><span>Location</span><strong th:text="${event.location}"></strong></div>
+            <div class="detail-item"><span>Status</span><strong th:text="${event.eventStatus}"></strong></div>
+        </div>
+        <div class="form-actions">
+            <a th:href="@{/events}" class="secondary-button">Back to Events</a>
+            <form sec:authorize="hasRole('STUDENT')" th:action="@{/events/{id}/register(id=${event.id})}" method="post" class="inline-form"><button class="primary-button" type="submit">Register for Event</button></form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
