@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Form - Student Clubs</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading"><div><span class="eyebrow" style="color:#6554d9">CLUB LEADER</span><h1 th:text="${editing ? 'Edit Event' : 'Add Event'}">Event</h1><p class="muted">Enter the basic event information.</p></div></div>
+    <section class="content-card">
+        <form th:object="${eventForm}" th:action="${editing} ? @{/leader/events/{id}/edit(id=${eventId})} : @{/leader/events/new}" method="post">
+            <div class="form-grid">
+                <label>Title<input th:field="*{title}" type="text"><span class="validation" th:errors="*{title}"></span></label>
+                <label>Location<input th:field="*{location}" type="text"><span class="validation" th:errors="*{location}"></span></label>
+                <label>Date<input th:field="*{eventDate}" type="date"><span class="validation" th:errors="*{eventDate}"></span></label>
+                <label>Time<input th:field="*{eventTime}" type="time"><span class="validation" th:errors="*{eventTime}"></span></label>
+                <label>Status<select th:field="*{eventStatus}"><option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option></select></label>
+                <label style="grid-column:1/-1">Description<textarea th:field="*{description}"></textarea><span class="validation" th:errors="*{description}"></span></label>
+            </div>
+            <div class="form-actions"><button class="primary-button" type="submit" th:text="${editing ? 'Save Changes' : 'Create Event'}"></button><a th:href="@{/leader/events}" class="secondary-button">Cancel</a></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

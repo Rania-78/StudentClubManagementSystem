@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registrations - Student Clubs</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading"><div><span class="eyebrow" style="color:#6554d9">EVENT REGISTRATIONS</span><h1 th:text="${event.title}">Event</h1><p class="muted">Students registered for this event.</p></div><a th:href="@{/leader/events}" class="secondary-button">Back</a></div>
+    <section class="content-card table-wrap">
+        <table th:if="${!registrations.isEmpty()}"><thead><tr><th>Student</th><th>Email</th><th>Registration Date</th><th>Status</th></tr></thead><tbody><tr th:each="item : ${registrations}"><td th:text="${item.student.fullName}"></td><td th:text="${item.student.email}"></td><td th:text="${item.registrationDate}"></td><td><span class="tag green" th:text="${item.registrationStatus}"></span></td></tr></tbody></table>
+        <div class="empty-state" th:if="${registrations.isEmpty()}">No students are registered yet.</div>
+    </section>
+</main>
+</body>
+</html>
