@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Form - Student Clubs</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading"><div><span class="eyebrow" style="color:#6554d9">ADMINISTRATION</span><h1 th:text="${editing ? 'Edit Club' : 'Add Club'}"></h1><p class="muted">Enter the main club information.</p></div></div>
+    <section class="content-card">
+        <form th:object="${clubForm}" th:action="${editing} ? @{/admin/clubs/{id}/edit(id=${clubId})} : @{/admin/clubs/new}" method="post">
+            <div class="form-grid">
+                <label>Club Name<input th:field="*{clubName}" type="text"><span class="validation" th:errors="*{clubName}"></span></label>
+                <label>Category<input th:field="*{category}" type="text"><span class="validation" th:errors="*{category}"></span></label>
+                <label>Status<select th:field="*{status}"><option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option></select></label>
+                <label>Club Leader<select th:field="*{leaderId}"><option value="">Not assigned</option><option th:each="leader : ${leaders}" th:value="${leader.id}" th:text="${leader.fullName}"></option></select></label>
+                <label style="grid-column:1/-1">Description<textarea th:field="*{description}"></textarea><span class="validation" th:errors="*{description}"></span></label>
+            </div>
+            <div class="form-actions"><button class="primary-button" type="submit" th:text="${editing ? 'Save Changes' : 'Create Club'}"></button><a th:href="@{/admin/clubs}" class="secondary-button">Cancel</a></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

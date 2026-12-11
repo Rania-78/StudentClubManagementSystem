@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Student Clubs</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <div class="page-heading"><div><span class="eyebrow" style="color:#6554d9">ADMINISTRATION</span><h1>System Users</h1><p class="muted">View the prepared users and change an account status when needed.</p></div></div>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div><div th:if="${error}" class="alert danger" th:text="${error}"></div>
+    <section class="content-card table-wrap">
+        <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody><tr th:each="user : ${users}"><td th:text="${user.fullName}"></td><td th:text="${user.email}"></td><td th:text="${user.role}"></td><td><span class="tag" th:text="${user.status}"></span></td><td><form th:action="@{/admin/users/{id}/toggle-status(id=${user.id})}" method="post" class="inline-form"><button class="secondary-button" type="submit" th:text="${user.status.name() == 'ACTIVE' ? 'Deactivate' : 'Activate'}"></button></form></td></tr></tbody></table>
+    </section>
+</main>
+</body>
+</html>

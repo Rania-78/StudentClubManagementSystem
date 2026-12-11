@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Student Clubs</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-container">
+    <section class="content-card" style="max-width:700px;margin:70px auto;text-align:center;padding:50px">
+        <div class="small-label" style="color:#c44242">REQUEST ERROR</div>
+        <h1 th:text="${errorTitle != null ? errorTitle : 'Something went wrong'}">Error</h1>
+        <p class="muted" th:text="${errorMessage != null ? errorMessage : 'The request could not be completed.'}"></p>
+        <div class="form-actions" style="justify-content:center"><a th:href="@{/dashboard}" class="primary-button">Back to Dashboard</a></div>
+    </section>
+</main>
+</body>
+</html>
